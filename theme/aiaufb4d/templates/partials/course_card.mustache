@@ -1,0 +1,18 @@
+{{#courses}}
+<article class="course-card" data-course-id="{{id}}" data-tags="{{tags}}" data-aos="zoom-in" data-aos-duration="800">
+    <div class="course-card__inner">
+        <div class="course-card__media">
+            <img src="{{image}}" alt="{{fullname}}" loading="lazy" />
+            <span class="course-card__badge" data-tag="{{primarytag}}">{{primarytag}}</span>
+        </div>
+        <div class="course-card__body">
+            <h3 class="course-card__title">{{fullname}}</h3>
+            <p class="course-card__summary">{{summary}}</p>
+        </div>
+        <div class="course-card__footer">
+            <span class="course-card__progress">{{progress}}</span>
+            <a href="{{url}}" class="btn btn-outline-primary">{{#str}}explore, theme_aiaufb4d{{/str}}</a>
+        </div>
+    </div>
+</article>
+{{/courses}}
