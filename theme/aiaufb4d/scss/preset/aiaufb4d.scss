@@ -1,0 +1,14 @@
+// Preset SCSS for AIAUFB 4D Ultra Theme
+
+$aiaufb-blue: #2c6eff;
+$aiaufb-yellow: #f9cf00;
+$aiaufb-dark: #0a0f1f;
+$aiaufb-gradient: linear-gradient(135deg, rgba(44, 110, 255, 0.95), rgba(249, 207, 0, 0.85));
+
+$brand-primary: $aiaufb-blue !default;
+$link-color: lighten($aiaufb-blue, 10%) !default;
+$body-bg: #f5f6fa !default;
+$body-color: #1d2333 !default;
+
+// Import Boost variables to maintain compatibility.
+@import "../../boost/scss/preset/default";

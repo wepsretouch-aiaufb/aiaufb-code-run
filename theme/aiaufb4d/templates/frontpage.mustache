@@ -1,0 +1,98 @@
+{{! Frontpage template for the AIAUFB 4D Ultra Theme }}
+{{{ header }}}
+{{{ standardtopofbodyhtml }}}
+<main id="aiaufb4d-frontpage" class="aiaufb4d-frontpage">
+    <section class="hero" data-aos="fade-up" data-aos-duration="1200">
+        <video class="hero__background" autoplay muted loop playsinline poster="{{config.wwwroot}}/theme/aiaufb4d/pix/hero-fallback.svg">
+            <source src="{{ hero.media.webm }}" type="video/webm" />
+            <source src="{{ hero.media.mp4 }}" type="video/mp4" />
+        </video>
+        <canvas id="aiaufb4d-particles" class="hero__particles" aria-hidden="true"></canvas>
+        <div class="hero__overlay"></div>
+        <div class="hero__content" data-scroll-reveal="enter bottom and move 40px over 0.6s">
+            <p class="hero__eyebrow">{{ welcomeuser }}</p>
+            <h1 class="hero__title">{{ hero.title }}</h1>
+            <p class="hero__subtitle">{{ hero.subtitle }}</p>
+            <div class="hero__cta">
+                <a class="btn btn-primary btn-lg" href="{{ hero.primarycta.url }}">{{ hero.primarycta.text }}</a>
+                <a class="btn btn-outline-light btn-lg" href="{{ hero.secondarycta.url }}">{{ hero.secondarycta.text }}</a>
+            </div>
+            <button class="hero__darkmode" id="aiaufb4d-darkmode-toggle" type="button">
+                <span class="material-symbols-outlined" aria-hidden="true">light_mode</span>
+                <span class="hero__darkmode-label" data-light="{{#str}}lightmode, theme_aiaufb4d{{/str}}" data-dark="{{#str}}darkmode, theme_aiaufb4d{{/str}}"></span>
+            </button>
+        </div>
+    </section>
+
+    <section class="featured" id="aiaufb4d-featured" data-aos="fade-up" data-aos-duration="1200">
+        <div class="container-fluid">
+            <div class="featured__header">
+                <div>
+                    <h2 class="section-title">{{ sections.featured.title }}</h2>
+                    <p class="section-subtitle">{{ sections.featured.subtitle }}</p>
+                </div>
+                <div class="featured__filters" id="aiaufb4d-course-filter" aria-live="polite">
+                    <div class="filter-group">
+                        <label for="aiaufb4d-filter-search" class="sr-only">{{#str}}searchcourses, theme_aiaufb4d{{/str}}</label>
+                        <input id="aiaufb4d-filter-search" type="search" placeholder="{{#str}}searchplaceholder, theme_aiaufb4d{{/str}}" />
+                    </div>
+                    <div class="filter-group">
+                        <label for="aiaufb4d-filter-tag" class="sr-only">{{#str}}filtertag, theme_aiaufb4d{{/str}}</label>
+                        <select id="aiaufb4d-filter-tag">
+                            <option value="all">{{#str}}alltags, theme_aiaufb4d{{/str}}</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="featured__grid" id="aiaufb4d-course-grid" data-empty="{{#str}}nocourse, theme_aiaufb4d{{/str}}"></div>
+        </div>
+    </section>
+
+    <section class="about" data-aos="fade-up" data-aos-duration="1200">
+        <div class="container">
+            <div class="about__content">
+                <h2 class="section-title">{{ sections.about.title }}</h2>
+                <p class="section-subtitle">{{ sections.about.body }}</p>
+                <ul class="about__highlights">
+                    <li>{{#str}}abouthighlight1, theme_aiaufb4d{{/str}}</li>
+                    <li>{{#str}}abouthighlight2, theme_aiaufb4d{{/str}}</li>
+                    <li>{{#str}}abouthighlight3, theme_aiaufb4d{{/str}}</li>
+                </ul>
+            </div>
+            <div class="about__media" data-scroll-reveal="enter right and move 30px over 0.5s">
+                <div class="about__video">
+                    <iframe src="https://www.youtube.com/embed/21X5lGlDOfg" title="AIAUFB 4D Vision" loading="lazy" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials" data-aos="fade-up" data-aos-duration="1200">
+        <div class="container">
+            <h2 class="section-title">{{ sections.testimonials.title }}</h2>
+            <div class="testimonials__grid">
+                {{#sections.testimonials.items}}
+                <figure class="testimonial" data-scroll-reveal="enter bottom and move 30px over 0.6s">
+                    <blockquote>“{{ quote }}”</blockquote>
+                    <figcaption>
+                        <span class="testimonial__name">{{ name }}</span>
+                        <span class="testimonial__title">{{ title }}</span>
+                    </figcaption>
+                </figure>
+                {{/sections.testimonials.items}}
+            </div>
+        </div>
+    </section>
+
+    <section class="cta" data-aos="fade-up" data-aos-duration="1200">
+        <div class="container">
+            <div class="cta__card" data-scroll-reveal="enter bottom and move 30px over 0.5s">
+                <h2 class="section-title">{{ sections.cta.title }}</h2>
+                <p class="section-subtitle">{{ sections.cta.body }}</p>
+                <a class="btn btn-gradient btn-lg" href="{{ sections.cta.button.url }}">{{ sections.cta.button.text }}</a>
+            </div>
+        </div>
+    </section>
+    {{{ standardaftermainregionhtml }}}
+</main>
+{{{ footer }}}
